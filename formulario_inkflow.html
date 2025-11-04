@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkFlow - Formulario de Consulta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 255, 0, 0.1);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #00ff00;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .logo p {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        h2 {
+            color: #f5f5f5;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f5f5f5;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #00ff00;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #f5f5f5;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 0 3px rgba(0, 255, 0, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: #0a0a0a;
+            border: 2px dashed #333;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        .file-upload-label.has-file {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+
+        .upload-text {
+            color: #a0a0a0;
+        }
+
+        .file-upload-label.has-file .upload-text {
+            color: #00ff00;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            flex: 1;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 12px 20px;
+            background: #0a0a0a;
+            border: 2px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+        }
+
+        .radio-option label:hover {
+            border-color: #00ff00;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #00ff00;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #00cc00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 0, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>InkFlow</h1>
+            <p>Automatización para Estudios de Tatuajes</p>
+        </div>
+
+        <h2>Solicitud de Consulta</h2>
+        <p class="subtitle">Completa el formulario y nos pondremos en contacto contigo pronto.</p>
+
+        <form id="inkflowForm">
+            <!-- Nombre -->
+            <div class="form-group">
+                <label for="nombre">Nombre completo <span class="required">*</span></label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                <span class="error-message" id="error-nombre">Por favor, introduce tu nombre</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Correo electrónico <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                <span class="error-message" id="error-email">Por favor, introduce un email válido</span>
+            </div>
+
+            <!-- Dimensión -->
+            <div class="form-group">
+                <label for="dimension">Dimensión del tatuaje <span class="required">*</span></label>
+                <select id="dimension" name="dimension" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="pequeño">Pequeño (menos de 5cm)</option>
+                    <option value="mediano">Mediano (5-15cm)</option>
+                    <option value="grande">Grande (15-30cm)</option>
+                    <option value="muy-grande">Muy grande (más de 30cm)</option>
+                </select>
+                <span class="error-message" id="error-dimension">Por favor, selecciona una dimensión</span>
+            </div>
+
+            <!-- Zona del cuerpo -->
+            <div class="form-group">
+                <label for="zona">Zona del cuerpo <span class="required">*</span></label>
+                <input type="text" id="zona" name="zona" required placeholder="Ej: brazo, espalda, pierna...">
+                <span class="error-message" id="error-zona">Por favor, indica la zona del cuerpo</span>
+            </div>
+
+            <!-- Imagen del tatuaje -->
+            <div class="form-group">
+                <label for="imagen">Imagen de referencia del tatuaje <span class="required">*</span></label>
+                <div class="file-upload">
+                    <input type="file" id="imagen" name="imagen" accept="image/*" required>
+                    <label for="imagen" class="file-upload-label" id="fileLabel">
+                        <span class="upload-icon">📁</span>
+                        <span class="upload-text">Haz clic para subir una imagen</span>
+                    </label>
+                </div>
+                <span class="error-message" id="error-imagen">Por favor, sube una imagen de referencia</span>
+            </div>
+
+            <!-- Intención -->
+            <div class="form-group">
+                <label>¿Qué necesitas? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="presupuesto" name="intencion" value="presupuesto" required>
+                        <label for="presupuesto">Pedir Presupuesto</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="cita" name="intencion" value="cita" required>
+                        <label for="cita">Reservar Cita</label>
+                    </div>
+                </div>
+                <span class="error-message" id="error-intencion">Por favor, selecciona una opción</span>
+            </div>
+
+            <!-- Observaciones -->
+            <div class="form-group">
+                <label for="observaciones">Observaciones (opcional)</label>
+                <textarea id="observaciones" name="observaciones" placeholder="Cualquier detalle adicional que quieras compartir..."></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn" id="submitBtn">Enviar Consulta</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <h3 style="color: #00ff00; margin-bottom: 10px;">¡Consulta enviada con éxito!</h3>
+            <p>Hemos recibido tu solicitud. Nos pondremos en contacto contigo pronto.</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuración del webhook de n8n (reemplazar con tu URL real)
+        const WEBHOOK_URL = 'http://localhost:5678/webhook-test/inkflow-consulta';
+
+        const form = document.getElementById('inkflowForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const fileInput = document.getElementById('imagen');
+        const fileLabel = document.getElementById('fileLabel');
+
+        // Manejar cambio de archivo
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                fileLabel.classList.add('has-file');
+                fileLabel.querySelector('.upload-text').textContent = fileName;
+            } else {
+                fileLabel.classList.remove('has-file');
+                fileLabel.querySelector('.upload-text').textContent = 'Haz clic para subir una imagen';
+            }
+        });
+
+        // Manejar envío del formulario
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Limpiar errores previos
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+
+            // Validación
+            let isValid = true;
+            const formData = new FormData(form);
+
+            // Validar campos obligatorios
+            if (!formData.get('nombre')) {
+                document.getElementById('error-nombre').classList.add('show');
+                isValid = false;
+            }
+
+            if (!formData.get('email') || !isValidEmail(formData.get('email'))) {
+                document.getElementById('error-email').classList.add('show');
+                isValid = false;
+            }
+
+            if (!formData.get('dimension')) {
+                document.getElementById('error-dimension').classList.add('show');
+                isValid = false;
+            }
+
+            if (!formData.get('zona')) {
+                document.getElementById('error-zona').classList.add('show');
+                isValid = false;
+            }
+
+            if (!fileInput.files[0]) {
+                document.getElementById('error-imagen').classList.add('show');
+                isValid = false;
+            }
+
+            if (!formData.get('intencion')) {
+                document.getElementById('error-intencion').classList.add('show');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Deshabilitar botón
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+
+            try {
+                // Convertir imagen a base64
+                const imageBase64 = await fileToBase64(fileInput.files[0]);
+
+                // Preparar datos para enviar
+                const data = {
+                    nombre: formData.get('nombre'),
+                    email: formData.get('email'),
+                    dimension: formData.get('dimension'),
+                    zona: formData.get('zona'),
+                    imagen: imageBase64,
+                    imagenNombre: fileInput.files[0].name,
+                    intencion: formData.get('intencion'),
+                    observaciones: formData.get('observaciones') || '',
+                    timestamp: new Date().toISOString()
+                };
+
+                // Enviar a n8n webhook
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    // Mostrar mensaje de éxito
+                    form.style.display = 'none';
+                    successMessage.classList.add('show');
+                } else {
+                    throw new Error('Error al enviar el formulario');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Hubo un error al enviar tu consulta. Por favor, inténtalo de nuevo.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar Consulta';
+            }
+        });
+
+        // Función para validar email
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Función para convertir archivo a base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+    </script>
+</body>
+</html>
